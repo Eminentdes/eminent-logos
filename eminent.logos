@@ -1,0 +1,182 @@
+// Eminent Logos — Single-file React landing page (updated)
+// Usage: place this file in a React + Tailwind project (e.g. create-react-app or Vite).
+// Put your logo files in the public folder as: /logo-mark.png (emblem), /logo-full.png (emblem + wordmark)
+// Tailwind must be set up. This component uses Tailwind utility classes only.
+
+import React from "react";
+
+export default function EminentLogosLanding() {
+  // Gold color used for accents
+  const gold = "#B99259";
+
+  return (
+    <div className="min-h-screen bg-[#0f0f10] text-white antialiased">
+      {/* NAV */}
+      <header className="bg-transparent">
+        <div className="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            {/* Emblem / mark — replace with /logo-mark.png in your public folder */}
+            <img src="/logo-mark.png" alt="Eminent Logos mark" className="w-12 h-12 object-contain" />
+            <div>
+              <h1 className="text-lg font-serif tracking-wider" style={{ color: gold }}>Eminent Logos</h1>
+              <p className="text-xs text-gray-300">Brands that stand out</p>
+            </div>
+          </div>
+          <nav className="hidden md:flex gap-6 items-center text-sm">
+            <a href="#services" className="hover:text-gray-100">Services</a>
+            <a href="#portfolio" className="hover:text-gray-100">Portfolio</a>
+            <a href="#pricing" className="hover:text-gray-100">Pricing</a>
+            <a href="#contact" className="px-4 py-2 border border-[#2a2a2a] rounded-md" style={{ background: 'rgba(185,146,83,0.06)', color: gold }}>Get a Quote</a>
+          </nav>
+          <button className="md:hidden p-2">☰</button>
+        </div>
+      </header>
+
+      {/* HERO */}
+      <main className="max-w-6xl mx-auto px-6 py-12">
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h2 className="text-4xl md:text-5xl font-extrabold leading-tight font-serif" style={{ color: gold }}>Minimal. Luxury. Memorable.</h2>
+            <p className="mt-4 text-lg text-gray-300">Custom logos and identity systems for premium brands. Clean craftsmanship, refined details.</p>
+
+            <div className="mt-6 flex gap-4">
+              <a href="#contact" className="inline-flex items-center gap-2 px-5 py-3" style={{ background: gold, color: '#081015', borderRadius: 8 }}>Start your project</a>
+              <a href="#portfolio" className="inline-flex items-center gap-2 px-5 py-3 border rounded-lg text-gray-300">See our work</a>
+            </div>
+
+            <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm text-gray-400">
+              <div className="p-3">Fast turnaround</div>
+              <div className="p-3">Unlimited revisions</div>
+              <div className="p-3">Brand guidelines</div>
+              <div className="p-3">Source files (SVG)</div>
+            </div>
+          </div>
+
+          <div className="order-first md:order-last flex items-center justify-center">
+            {/* Full logo presentation — replace with /logo-full.png */}
+            <div className="rounded-xl p-8" style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.02), transparent)', borderRadius: 18 }}>
+              <img src="/logo-full.png" alt="Eminent Logos" className="w-72 h-auto object-contain drop-shadow-xl" />
+            </div>
+          </div>
+        </section>
+
+        {/* SERVICES */}
+        <section id="services" className="mt-16">
+          <h3 className="text-2xl font-semibold" style={{ color: gold }}>What we do</h3>
+          <p className="mt-2 text-gray-300">Full-service identity design with strategy, concepting, and delivery.</p>
+
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="p-6 bg-[#0b0b0b]/50 rounded-lg">
+              <h4 className="font-semibold">Logo Design</h4>
+              <p className="mt-2 text-sm text-gray-400">Unique logo concepts tailored for your audience and industry.</p>
+            </div>
+            <div className="p-6 bg-[#0b0b0b]/50 rounded-lg">
+              <h4 className="font-semibold">Brand Identity</h4>
+              <p className="mt-2 text-sm text-gray-400">Color systems, typography, and visual language that scales.</p>
+            </div>
+            <div className="p-6 bg-[#0b0b0b]/50 rounded-lg">
+              <h4 className="font-semibold">Guidelines & Assets</h4>
+              <p className="mt-2 text-sm text-gray-400">Deliverables include SVGs, PNGs, and a clean brand guide.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* PORTFOLIO */}
+        <section id="portfolio" className="mt-16">
+          <div className="flex items-center justify-between">
+            <h3 className="text-2xl font-semibold" style={{ color: gold }}>Selected work</h3>
+            <a href="#" className="text-sm text-gray-300">View full portfolio →</a>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="bg-[#0b0b0b]/40 rounded-lg overflow-hidden p-4">
+                <div className="h-40 bg-[#0b0b0b]/20 flex items-center justify-center">Project {i + 1}</div>
+                <div className="p-4">
+                  <h5 className="font-semibold">Brand Name {i + 1}</h5>
+                  <p className="mt-2 text-sm text-gray-400">Short description of the logo concept and impact.</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* PRICING */}
+        <section id="pricing" className="mt-16">
+          <h3 className="text-2xl font-semibold" style={{ color: gold }}>Pricing</h3>
+          <p className="mt-2 text-gray-300">Simple pricing for fast decisions — custom quotes available.</p>
+
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="p-6 bg-[#0b0b0b]/40 rounded-lg">
+              <h4 className="text-lg font-semibold">Starter</h4>
+              <p className="mt-2 text-3xl font-bold">€299</p>
+              <ul className="mt-4 text-sm text-gray-400 space-y-2">
+                <li>2 logo concepts</li>
+                <li>2 rounds of revisions</li>
+                <li>Basic file pack</li>
+              </ul>
+              <button className="mt-6 w-full px-4 py-2 rounded" style={{ background: gold, color: '#081015' }}>Choose</button>
+            </div>
+
+            <div className="p-6 bg-[#0b0b0b]/40 rounded-lg border-2 border-[#1b1b1b]">
+              <h4 className="text-lg font-semibold">Growth</h4>
+              <p className="mt-2 text-3xl font-bold">€699</p>
+              <ul className="mt-4 text-sm text-gray-400 space-y-2">
+                <li>5 logo concepts</li>
+                <li>Unlimited revisions</li>
+                <li>Brand guide + assets</li>
+              </ul>
+              <button className="mt-6 w-full px-4 py-2 rounded" style={{ background: gold, color: '#081015' }}>Choose</button>
+            </div>
+
+            <div className="p-6 bg-[#0b0b0b]/40 rounded-lg">
+              <h4 className="text-lg font-semibold">Enterprise</h4>
+              <p className="mt-2 text-3xl font-bold">Custom</p>
+              <ul className="mt-4 text-sm text-gray-400 space-y-2">
+                <li>Workshops & strategy</li>
+                <li>Extensive asset library</li>
+                <li>Dedicated designer</li>
+              </ul>
+              <button className="mt-6 w-full px-4 py-2 rounded" style={{ background: gold, color: '#081015' }}>Contact us</button>
+            </div>
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section id="contact" className="mt-16 mb-24">
+          <h3 className="text-2xl font-semibold" style={{ color: gold }}>Get a quote</h3>
+          <p className="mt-2 text-gray-300">Tell us a bit about your project and we'll reply within 24 hours.</p>
+
+          <form className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <input className="md:col-span-2 p-3 rounded-lg border border-[#1a1a1a] bg-transparent text-white" placeholder="Your name" />
+            <input className="p-3 rounded-lg border border-[#1a1a1a] bg-transparent text-white" placeholder="Email" />
+            <input className="md:col-span-3 p-3 rounded-lg border border-[#1a1a1a] bg-transparent text-white" placeholder="Company / Website (optional)" />
+            <textarea className="md:col-span-3 p-3 rounded-lg border border-[#1a1a1a] bg-transparent text-white h-32" placeholder="Project details, timeline, budget..." />
+            <div className="md:col-span-3 flex items-center gap-4">
+              <button type="submit" className="px-5 py-3 rounded" style={{ background: gold, color: '#081015' }}>Send request</button>
+              <p className="text-sm text-gray-400">Or email us at <span style={{ color: gold }}>hello@eminentlogos.com</span></p>
+            </div>
+          </form>
+        </section>
+
+      </main>
+
+      <footer className="border-t border-[#151515]">
+        <div className="max-w-6xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between text-sm text-gray-400">
+          <div>© {new Date().getFullYear()} Eminent Logos — Crafted with care</div>
+          <div className="mt-3 md:mt-0 flex gap-4">
+            <a href="#" className="hover:text-gray-200">Privacy</a>
+            <a href="#" className="hover:text-gray-200">Terms</a>
+            <a href="#" className="hover:text-gray-200">Social</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/YOUR-USERNAME/eminent-logos.git
+git push -u origin main
